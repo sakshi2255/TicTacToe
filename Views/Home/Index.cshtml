@@ -1,0 +1,35 @@
+@model TicTacToeNet8_v2.Models.GameState
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="card">
+  <div class="players">
+    <div class="player"><strong>@Model.Player1</strong> (X)</div>
+    <div class="player"><strong>@Model.Player2</strong> (O)</div>
+  </div>
+
+  <div id="board" class="board" role="grid" data-mode="@Model.Mode" data-p1="@Model.Player1" data-p2="@Model.Player2">
+    @for (int i = 0; i < 9; i++)
+    {
+      <button class="cell" data-index="@i" aria-label="Cell @i"></button>
+    }
+  </div>
+
+  <div class="controls">
+    <div class="status" id="status">Current: <span id="player">@Model.CurrentPlayer</span></div>
+    <div class="buttons">
+      <a href="/Home/Setup" class="btn">Change Players</a>
+      <button id="restart" class="btn">Restart</button>
+      <button id="ai" class="btn">Toggle AI</button>
+    </div>
+  </div>
+</div>
+
+<!-- Overlay for result -->
+<div id="resultOverlay" class="result-overlay" role="dialog" aria-hidden="true">
+  <div class="result-card">
+    <h1 id="resultTitle"></h1>
+    <button id="playAgain" class="btn">Play Again</button>
+    <a href="/Home/Setup" class="btn">New Players</a>
+  </div>
+</div>

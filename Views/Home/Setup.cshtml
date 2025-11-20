@@ -1,0 +1,48 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card setup-card">
+  <h2>Game Setup</h2>
+  <form method="get" action="/Home/Index" id="setupForm">
+    <div class="form-row">
+      <label>Mode</label>
+      <select name="mode" id="mode" onchange="onModeChange()">
+        <option value="human">Human vs Human</option>
+        <option value="ai">Human vs AI</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label>Player 1 Name</label>
+      <input type="text" name="p1" value="Player 1" required />
+    </div>
+
+    <div class="form-row" id="player2Row">
+      <label>Player 2 Name</label>
+      <input type="text" name="p2" value="Player 2" required />
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn">Start Game</button>
+    </div>
+  </form>
+</div>
+
+<script>
+function onModeChange(){
+  var m = document.getElementById('mode').value;
+  var row = document.getElementById('player2Row');
+  var input = row.querySelector('input');
+  if(m === 'ai'){
+    input.value = 'Computer';
+    input.required = false;
+    input.disabled = true;
+  } else {
+    input.value = 'Player 2';
+    input.required = true;
+    input.disabled = false;
+  }
+}
+document.addEventListener('DOMContentLoaded', onModeChange);
+</script>
